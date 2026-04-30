@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Trắc nghiệm online 20 câu Lịch sử lớp 7 cuối kì 2, chấm điểm tự động, lưu tiến độ và phù hợp để triển khai trên GitHub Pages.">
+  <meta name="theme-color" content="#123629">
+  <title>Trắc Nghiệm Lịch Sử 7 - Cuối Kì 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="top" class="page-shell">
+    <header class="hero panel">
+      <div class="hero-copy">
+        <p class="eyebrow">Năm học 2025-2026</p>
+        <h1>Đề cương kiểm tra cuối kì 2 môn Lịch sử và Địa lí 7</h1>
+        <p class="hero-text">
+          Phần Lịch sử gồm 20 câu trắc nghiệm về kháng chiến chống Mông - Nguyên, cải cách Hồ Quý Ly và khởi nghĩa Lam Sơn.
+          Trang được thiết kế để dùng trực tiếp trên GitHub Pages, không cần backend.
+        </p>
+      </div>
+
+      <div class="hero-stats">
+        <article class="metric-card">
+          <span class="metric-label">Định dạng</span>
+          <strong>20 câu, 4 đáp án</strong>
+          <p>Chấm điểm tự động ngay trên trình duyệt.</p>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Trải nghiệm</span>
+          <strong>Tự lưu tiến độ</strong>
+          <p>Reload trang vẫn giữ lựa chọn đã làm.</p>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Phù hợp triển khai</span>
+          <strong>GitHub Pages</strong>
+          <p>Chỉ cần upload 3 file tĩnh là chạy.</p>
+        </article>
+      </div>
+    </header>
+
+    <main class="content-grid">
+      <aside class="sidebar">
+        <section class="panel sticky-panel">
+          <div class="section-head">
+            <h2>Tiến độ làm bài</h2>
+            <span id="saveStatus" class="soft-badge">Chưa lưu</span>
+          </div>
+
+          <div class="progress-ring" aria-hidden="true">
+            <div class="progress-center">
+              <strong id="progressValue">0/20</strong>
+              <span>đã chọn</span>
+            </div>
+          </div>
+
+          <p id="progressText" class="muted-text">Bạn chưa chọn đáp án nào.</p>
+
+          <div class="summary-grid">
+            <article class="summary-card">
+              <span>Đã làm</span>
+              <strong id="answeredCount">0</strong>
+            </article>
+            <article class="summary-card">
+              <span>Còn lại</span>
+              <strong id="remainingCount">20</strong>
+            </article>
+          </div>
+
+          <div class="action-group">
+            <button id="submitBtn" class="btn btn-primary" type="button">Nộp bài</button>
+            <button id="showAnswersBtn" class="btn btn-secondary" type="button">Xem đáp án</button>
+            <button id="resetBtn" class="btn btn-ghost" type="button">Làm lại từ đầu</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="section-head">
+            <h2>Kết quả</h2>
+            <span id="modeBadge" class="soft-badge soft-badge-neutral">Chưa chấm</span>
+          </div>
+          <div id="resultBox" class="result-box">
+            <p class="empty-state">Nộp bài để hiện điểm số, số câu đúng và phần giải thích từng câu.</p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="section-head">
+            <h2>Điều hướng nhanh</h2>
+            <span class="soft-badge soft-badge-neutral">20 câu</span>
+          </div>
+          <div id="questionNav" class="question-nav" aria-label="Danh sách câu hỏi"></div>
+          <p class="nav-legend">
+            Ô xanh là đã chọn, xanh đậm là đúng sau khi nộp, đỏ là sai, cam là đang xem đáp án.
+          </p>
+        </section>
+      </aside>
+
+      <section class="quiz-area">
+        <section class="panel intro-panel">
+          <div class="intro-top">
+            <div>
+              <p class="eyebrow">Phần Lịch sử</p>
+              <h2>Ôn tập theo đề cương</h2>
+            </div>
+            <div class="intro-tags">
+              <span class="tag">Trung đại Việt Nam</span>
+              <span class="tag">Tự chấm điểm</span>
+              <span class="tag">Responsive</span>
+            </div>
+          </div>
+          <p class="muted-text">
+            Mỗi câu chỉ có một đáp án đúng. Bạn có thể làm từng phần, trang sẽ tự lưu tiến độ trên thiết bị này.
+          </p>
+        </section>
+
+        <form id="quizForm" class="question-list"></form>
+      </section>
+    </main>
+  </div>
+
+  <template id="questionTemplate">
+    <article class="panel question-card">
+      <div class="question-top">
+        <div class="question-meta">
+          <span class="question-number"></span>
+          <span class="status-badge">Chưa làm</span>
+        </div>
+        <a class="jump-link" href="#top">Lên đầu trang</a>
+      </div>
+      <h3 class="question-text"></h3>
+      <div class="options"></div>
+      <p class="answer-note hidden"></p>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
