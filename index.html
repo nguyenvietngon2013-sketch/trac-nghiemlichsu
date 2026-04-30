@@ -1,11 +1,12 @@
-<!DOCTYPE html>
-<html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Trắc nghiệm online 20 câu Lịch sử lớp 7 cuối kì 2, chấm điểm tự động, lưu tiến độ và phù hợp để triển khai trên GitHub Pages.">
   <meta name="theme-color" content="#123629">
   <title>Trắc Nghiệm Lịch Sử 7 - Cuối Kì 2</title>
+  <meta name="description" content="Ôn tập Lịch sử 7 cuối kì 2 với cấu trúc theo từng môn học, hỗ trợ trắc nghiệm và đúng sai.">
+  <meta name="theme-color" content="#141b30">
+  <title>Ôn Tập Bài Học</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
@@ -21,6 +22,14 @@
           Phần Lịch sử gồm 20 câu trắc nghiệm về kháng chiến chống Mông - Nguyên, cải cách Hồ Quý Ly và khởi nghĩa Lam Sơn.
           Trang được thiết kế để dùng trực tiếp trên GitHub Pages, không cần backend.
         </p>
+  <div class="app-shell">
+    <header class="app-topbar">
+      <div class="brand">
+        <span class="brand-mark">OT</span>
+        <div class="brand-copy">
+          <strong>Ôn Tập Bài Học</strong>
+          <span>Chia theo từng môn để dễ mở rộng</span>
+        </div>
       </div>
 
       <div class="hero-stats">
@@ -40,6 +49,7 @@
           <p>Chỉ cần upload 3 file tĩnh là chạy.</p>
         </article>
       </div>
+      <span class="topbar-badge">Học kì 2</span>
     </header>
 
     <main class="content-grid">
@@ -120,6 +130,7 @@
         <form id="quizForm" class="question-list"></form>
       </section>
     </main>
+    <main id="appRoot"></main>
   </div>
 
   <template id="questionTemplate">
@@ -139,4 +150,3 @@
 
   <script src="script.js"></script>
 </body>
-</html>
